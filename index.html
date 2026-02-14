@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargando...</title>
+    <style>
+        /* Eliminamos cualquier margen y evitamos scroll en el padre */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            background-color: #000; /* Fondo inicial negro para las rosas */
+        }
+
+        /* Forzamos al iframe a ser exactamente del tamaño de la pantalla real */
+        iframe { 
+            width: 100vw; 
+            height: 100vh; 
+            border: none; 
+            display: block;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="pantalla" src="rosas.html" scrolling="no"></iframe>
+
+    <script>
+        setTimeout(function() {
+            const pantalla = document.getElementById('pantalla');
+            
+            // Cambiamos el fondo del padre antes de cambiar la carta para evitar flash blanco
+            document.body.style.backgroundColor = "#fcfcfc"; 
+            
+            // Cambiamos a la carta
+            pantalla.src = "carta.html";
+        }, 12000);
+    </script>
+
+</body>
+</html>
